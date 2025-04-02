@@ -6,7 +6,7 @@ from typing import List, Tuple, Optional
 from utils.url_class import URL
 from utils.options_class import Options
 from utils.query_class import Query
-from utils.constants import DEFAULT_HEADERS, DEFAULT_QUERY
+from utils.constants import DEFAULT_HEADERS, DEFAULT_QUERY, DEFAULT_MAX_SIZE_MB, DEFAULT_MAX_THREADS
 
 
 def save_lines_to_file(
@@ -94,7 +94,7 @@ def get_args():
         "-t",
         "--max_threads",
         required=False,
-        default=10,
+        default=DEFAULT_MAX_THREADS,
         type=int,
         help="Max threads to use for file downloads (default: 10)",
     )
@@ -102,7 +102,7 @@ def get_args():
         "-m",
         "--max_size",
         required=False,
-        default=20,
+        default=DEFAULT_MAX_SIZE_MB,
         type=int,
         help="Max file size to download in MB (default: 20 MB, example: 100)",
     )
