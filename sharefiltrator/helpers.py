@@ -1,12 +1,14 @@
-import requests
-import argparse
 import json
 import logging
+import requests
+import argparse
+
 from typing import List, Tuple, Optional
-from utils.url_class import URL
-from utils.options_class import Options
-from utils.query_class import Query
-from utils.constants import DEFAULT_HEADERS, DEFAULT_QUERY, DEFAULT_MAX_SIZE_MB, DEFAULT_MAX_THREADS
+from sharefiltrator import version
+from sharefiltrator.url_class import URL
+from sharefiltrator.options_class import Options
+from sharefiltrator.query_class import Query
+from sharefiltrator.constants import DEFAULT_HEADERS, DEFAULT_QUERY, DEFAULT_MAX_SIZE_MB, DEFAULT_MAX_THREADS
 
 
 def save_lines_to_file(
@@ -45,13 +47,14 @@ def load_json_presets(preset) -> List[dict]:
 
 
 def get_args():
-    banner = r"""
+    banner = f"""
    _____ _                    ______ _ _ _             _             
   / ____| |                  |  ____(_) | |           | |            
  | (___ | |__   __ _ _ __ ___| |__   _| | |_ _ __ __ _| |_ ___  _ __ 
   \___ \| '_ \ / _` | '__/ _ \  __| | | | __| '__/ _` | __/ _ \| '__|
   ____) | | | | (_| | | |  __/ |    | | | |_| | | (_| | || (_) | |   
  |_____/|_| |_|\__,_|_|  \___|_|    |_|_|\__|_|  \__,_|\__\___/|_|   
+                                                              {version}
 """
     print(banner)
     print("Author: Yehuda Smirnov (@Yudasm_)")

@@ -1,0 +1,36 @@
+[build-system]
+requires = ['hatchling']
+build-backend = 'hatchling.build'
+
+[project]
+name = 'sharefiltrator'
+version = '1.0.0'
+dependencies = [
+    'requests',
+    'aiofiles', 
+    'typing-extensions', 
+    'dataclasses', 
+    'aiohttp', 
+    'argparse'
+]
+requires-python = '>=3.9'
+authors = [
+  {name = 'Friends & Security'},
+]
+maintainers = [
+  {name = 'Friends & Security'}
+]
+description = 'A Python tool that leverages SharePoint’s _api/search/query endpoint to enumerate sensitive files potentially containing credentials and download them in bulk using authenticated session cookies.'
+readme = 'README.md'
+license = {file = 'LICENSE'}
+keywords = ['sharefiltrator', 'sharepoint', 'sharepoint-api', 'looting', 'loot']
+
+[project.urls]
+Homepage = 'https://github.com/Friends-Security/sharefiltrator'
+Documentation = 'https://blog.fndsec.net/2025/04/02/breaking-down-sharepoint-walls/'
+Repository = 'https://github.com/Friends-Security/sharefiltrator'
+'Bug Tracker' = 'https://github.com/Friends-Security/sharefiltrator/issues'
+Changelog = 'https://github.com/Friends-Security/sharefiltrator/blob/main/CHANGELOG.md'
+
+[project.scripts]
+sharefiltrator = 'sharefiltrator.main:main'
