@@ -23,14 +23,15 @@ The primary goal is to identify files exposed due to overly permissive sharing s
 ## Installation
 
 1.  Clone the repository:
-    ```bash
-    git clone https://github.com/Friends-Security/Sharefiltrator.git
-    cd Sharefiltrator
+    ```console
+    $ git clone https://github.com/Friends-Security/Sharefiltrator.git
+    $ cd Sharefiltrator
     ```
-2.  (Optional, if dependencies exist) Install required Python packages:
-    ```bash
-    pip install -r requirements.txt
+2.  Install via `pipx` or another comparable package manager:
+    ```console
+    $ pipx install .
     ```
+3. Launch *ShareFiltrator* using the `sharefiltrator` command
 
 ## Usage
 

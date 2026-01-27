@@ -2,7 +2,7 @@ import asyncio
 import logging
 from typing import Optional, List
 
-from utils.helpers import (
+from sharefiltrator.helpers import (
     perform_search_request,
     parse_search_results,
     extract_site_urls,
@@ -11,10 +11,10 @@ from utils.helpers import (
     load_json_presets,
     get_options_from_args,
 )
-from utils.url_class import URL, download_files
-from utils.query_class import Query
-from utils.options_class import Options
-from utils.constants import DEFAULT_ROW_LIMIT
+from sharefiltrator.url_class import URL, download_files
+from sharefiltrator.query_class import Query
+from sharefiltrator.options_class import Options
+from sharefiltrator.constants import DEFAULT_ROW_LIMIT
 
 logging.basicConfig(level=logging.INFO)
 
@@ -84,7 +84,7 @@ async def run_query(options: Options, query: Query = None) -> None:
             break
 
 
-async def main():
+async def entry_point():
     args = get_args()
     options = get_options_from_args(args)
     preset = args.preset
@@ -101,5 +101,5 @@ async def main():
         await run_query(options=options)
 
 
-if __name__ == "__main__":
-    asyncio.run(main())
+def main():
+    asyncio.run(entry_point())
