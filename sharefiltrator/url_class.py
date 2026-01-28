@@ -1,16 +1,13 @@
+from __future__ import annotations
+
 import asyncio
-import os
-from typing import List
-from requests import Session
-from aiofiles import open as aio_open
-from datetime import datetime
+import aiohttp
 import logging
-from dataclasses import dataclass
-from typing import Optional
 
 
-@dataclass
 class URL:
+    '''
+    '''
     path: str
     file_extension: Optional[str]
     url_class: str
@@ -60,8 +57,6 @@ class URL:
 
         return f"./{save_folder}/{folder_name}/{sanitized_path}"
 
-    async def _file_exists(self, download_path: str) -> bool:
-        return os.path.exists(download_path)
 
     async def _perform_download(
         self,
@@ -104,13 +99,6 @@ class URL:
 
         logging.info("[+] Downloaded '%s'", download_path)
 
-        if self.last_modified_time is not None:
-            trimmed_time = self.last_modified_time[:-2] + "Z"
-            last_modified_time = datetime.strptime(
-                trimmed_time, "%Y-%m-%dT%H:%M:%S.%fZ"
-            )
-            timestamp = last_modified_time.timestamp()
-            os.utime(download_path, (timestamp, timestamp))
 
 
 @staticmethod
